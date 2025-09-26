@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JsonToXML", "JsonToXML.csproj", "{BC53A6E9-9A45-5C11-4609-905005B2A9AB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BC53A6E9-9A45-5C11-4609-905005B2A9AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC53A6E9-9A45-5C11-4609-905005B2A9AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC53A6E9-9A45-5C11-4609-905005B2A9AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC53A6E9-9A45-5C11-4609-905005B2A9AB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D21E3C89-3111-4ED3-8DC0-0C3EFF5FEAD7}
+	EndGlobalSection
+EndGlobal

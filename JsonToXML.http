@@ -1,0 +1,80 @@
+@JsonToXML_HostAddress = http://localhost:5299
+
+### Test 1: Successful Conversion (Valid Input)
+# This test should pass, converting the JSON to XML.
+# It meets all criteria: Status is 3, PublishDate is after 8/24/2024, and TestRun is true.
+POST {{JsonToXML_HostAddress}}/api/convert-json-to-xml
+Content-Type: application/json
+
+{
+  "Id": "TCnWpDVD",
+  "ReportMetadata": {
+    "Title": "Document for Publication > Best Report Yet!!",
+    "ContactSection": [
+      {
+        "ContactInformation": [
+          {
+            "ContactHeader": "Media Contact",
+            "Contacts": [
+              {
+                "FirstName": "Mike",
+                "LastName": "Johnsen",
+                "Email": "mike.johnsen@kbra.com",
+                "Title": "Director of Communications & Marketing",
+                "PhoneNumber": "+1 646-731-1347",
+                "Accreditation": "CM&AA"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "CountryIds": ["US"],
+  "Title": "Document for Publication > Best Report Yet!!",
+  "PublishDate": "2024-08-26T18:19:59Z",
+  "Status": 3,
+  "TestRun": true
+}
+
+### Test 2: Failure - Invalid Status
+# This test should fail because the "Status" is not equal to 3.
+POST {{JsonToXML_HostAddress}}/api/convert-json-to-xml
+Content-Type: application/json
+
+{
+  "Id": "TCnWpDVD_Fail_Status",
+  "ReportMetadata": {},
+  "Title": "Document for Publication > Invalid Status",
+  "PublishDate": "2024-08-26T18:19:59Z",
+  "Status": 2,
+  "TestRun": true
+}
+
+### Test 3: Failure - Old Publish Date
+# This test should fail because the "PublishDate" is before 8/24/2024.
+POST {{JsonToXML_HostAddress}}/api/convert-json-to-xml
+Content-Type: application/json
+
+{
+  "Id": "TCnWpDVD_Fail_Date",
+  "ReportMetadata": {},
+  "Title": "Document for Publication > Old Date",
+  "PublishDate": "2024-08-23T12:00:00Z",
+  "Status": 3,
+  "TestRun": true
+}
+
+### Test 4: Failure - Not a Test Run
+# This test should fail because "TestRun" is false. This is the scenario for a real publication.
+POST {{JsonToXML_HostAddress}}/api/convert-json-to-xml
+Content-Type: application/json
+
+{
+  "Id": "TCnWpDVD_Fail_TestRun",
+  "ReportMetadata": {},
+  "Title": "Document for Publication > Not a Test Run",
+  "PublishDate": "2024-08-26T18:19:59Z",
+  "Status": 3,
+  "TestRun": false
+}
